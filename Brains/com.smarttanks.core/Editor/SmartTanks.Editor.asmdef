@@ -1,0 +1,14 @@
+{
+    "name": "SmartTanks.Editor",
+    "rootNamespace": "SmartTanks.Editor",
+    "references": [ "SmartTanks", "Unity.Behavior", "Unity.Behavior.GraphFramework", "Unity.Behavior.SerializableGUID", "Unity.Properties" ],
+    "includePlatforms": [ "Editor" ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

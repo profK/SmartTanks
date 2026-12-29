@@ -1,0 +1,14 @@
+{
+    "name": "SmartTanks",
+    "rootNamespace": "SmartTanks",
+    "references": [ "Unity.InputSystem", "Unity.Behavior", "Unity.Behavior.GraphFramework", "Unity.Behavior.SerializableGUID", "Unity.Behavior.Serialization", "Unity.Properties" ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

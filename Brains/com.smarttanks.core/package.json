@@ -1,0 +1,18 @@
+{
+  "name": "com.smarttanks.core",
+  "version": "1.0.0",
+  "displayName": "SmartTanks Core",
+  "description": "SmartTanks game runtime, tank nodes for Unity Behavior, and the brain dropdown. Install brain packs (such as com.smarttanks.brains.standard) to add brains.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.behavior": "1.0.14",
+    "com.unity.inputsystem": "1.11.0"
+  },
+  "samples": [
+    {
+      "displayName": "Brain Authoring Menu",
+      "description": "SmartTanks menu that builds the example brain graphs and adds the Game Manager to a scene. Must live in the default editor assembly, so it is a sample.",
+      "path": "Samples~/BrainAuthoring"
+    }
+  ]
+}
