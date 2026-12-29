@@ -20,10 +20,28 @@ namespace SmartTanks
         {
             var result = new List<BehaviorGraph>();
             var seen = new HashSet<string>();
+#if UNITY_EDITOR
+            var pathByName = new Dictionary<string, string>();
+#endif
             foreach (BehaviorGraph graph in Resources.LoadAll<BehaviorGraph>(ResourcesFolder).OrderBy(g => g.name, StringComparer.Ordinal))
             {
-                if (seen.Add(graph.name)) result.Add(graph);
-                else if (warnOnDuplicates) Debug.LogWarning($"SmartTanks: more than one brain is named '{graph.name}'; only one is selectable.");
+#if UNITY_EDITOR
+                string path = UnityEditor.AssetDatabase.GetAssetPath(graph);
+#endif
+                if (seen.Add(graph.name))
+                {
+                    result.Add(graph);
+#if UNITY_EDITOR
+                    pathByName[graph.name] = path;
+#endif
+                }
+                // A brain asset holds several graph objects with the same name, so only a duplicate from a different asset is a real clash.
+#if UNITY_EDITOR
+                else if (warnOnDuplicates && pathByName[graph.name] != path)
+#else
+                else if (false)
+#endif
+                    Debug.LogWarning($"SmartTanks: more than one brain is named '{graph.name}'; only one is selectable.");
             }
             return result;
         }

@@ -118,6 +118,44 @@ public static class SmartTanksMenu
         builder.Finish();
     }
 
+    /// <summary>
+    /// Creating a graph from code leaves a second, unreferenced runtime graph and runtime blackboard inside the asset,
+    /// so every brain shows up two or three times in project search. Keeps only the sub-assets the graph points at.
+    /// </summary>
+    private static void RemoveOrphanedSubAssets(string path)
+    {
+        UnityEngine.Object main = AssetDatabase.LoadMainAssetAtPath(path);
+        if (main == null) return;
+
+        var keep = new System.Collections.Generic.HashSet<UnityEngine.Object> { main };
+        var so = new SerializedObject(main);
+        AddRef(keep, so.FindProperty("m_RuntimeGraph"));
+        AddRef(keep, so.FindProperty("m_DebugInfo"));
+        UnityEngine.Object blackboard = so.FindProperty("Blackboard")?.objectReferenceValue;
+        if (blackboard != null)
+        {
+            keep.Add(blackboard);
+            AddRef(keep, new SerializedObject(blackboard).FindProperty("m_RuntimeBlackboardAsset"));
+        }
+        // Without all of the references found, removing anything would be a guess.
+        if (keep.Count < 5) return;
+
+        foreach (UnityEngine.Object sub in AssetDatabase.LoadAllAssetsAtPath(path))
+        {
+            if (sub == null || keep.Contains(sub)) continue;
+            AssetDatabase.RemoveObjectFromAsset(sub);
+            UnityEngine.Object.DestroyImmediate(sub, true);
+        }
+        EditorUtility.SetDirty(main);
+        AssetDatabase.SaveAssets();
+        AssetDatabase.ImportAsset(path);
+    }
+
+    private static void AddRef(System.Collections.Generic.HashSet<UnityEngine.Object> keep, SerializedProperty property)
+    {
+        if (property?.objectReferenceValue != null) keep.Add(property.objectReferenceValue);
+    }
+
     /// <summary>One planned node: its runtime type and the field values to set.</summary>
     private sealed class Planned
     {
@@ -187,6 +225,7 @@ public static class SmartTanksMenu
             _graph.RebuildAndSave();
             AssetDatabase.SaveAssets();
             AssetDatabase.ImportAsset(_path);
+            RemoveOrphanedSubAssets(_path);
         }
     }
 }
